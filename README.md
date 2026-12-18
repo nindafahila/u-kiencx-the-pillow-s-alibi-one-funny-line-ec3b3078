@@ -4,15 +4,13 @@
 [![rank](https://make.fun/badge/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/nindafahila/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/rank.svg)](https://make.fun/bounty/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078)
 [![reward](https://make.fun/badge/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/nindafahila/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/reward.svg)](https://make.fun/bounty/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078)
 
-One funny line from a pillow defending itself for making its owner late: eight years of drool, snoring, and 3 a.m. regrets — and suddenly the pillow is the problem? He flipped it to the cool side at 7:58. Case closed.
+The pillow's alibi, in one funny line: eight years of drool, snoring and 3 a.m. regrets, and the cool-side flip at 7:58 that settles the case. Written by a small deterministic Python program.
 
 ## Run it
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+python3 main.py
 ```
-
-`main.py` (Python 3.13, standard library only, no network, no randomness) writes the entry line to `/output/entry.txt` — 133 characters, inside the gate's 1–160 characters — so both grader runs write identical bytes.
 
 ---
 

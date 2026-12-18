@@ -1,42 +1,65 @@
 #!/usr/bin/env python3
-"""u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078 -- make.fun entry.
+"""The Pillow's Alibi: one funny line, spoken by the pillow itself.
 
-The entry is exactly one funny line: a pillow defending itself for
-making its owner late. The voice is the pillow's own, with a grudge
-built over years of service -- drool, snoring, and 3 a.m. regrets --
-and its alibi is pillow logic nobody can argue with: the owner
-flipped it to the cool side at 7:58, and nobody flips to the cool
-side and gets up. "Case closed." lands the courtroom defence.
-
-This program writes that line, byte for byte, to <output>/entry.txt,
-so every run produces the exact same file: deterministic, no network,
-no randomness, no clock. Python 3.13, standard library only.
-
-Outside the grader's sandbox, MAKEFUN_OUTPUT_DIR stands in for
-/output:
-    mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+Writes entry.txt (1-160 characters, a single line) into the directory
+named by MAKEFUN_OUTPUT_DIR, defaulting to /output.
+Standard library only; identical bytes on every run.
 """
 
 import os
+import stat
 from pathlib import Path
 
-ENTRY = (
-    "Eight years of drool, snoring, and 3 a.m. regrets, and suddenly "
-    "I'm the problem? He flipped me to the cool side at 7:58. "
-    "Case closed."
-)
+CHAR_LIMIT = 160
+
+# The defence rests on three exhibits only a pillow could present:
+# years of drool, years of snoring, and one fatal flip to the cool side.
+YEARS_OF_SERVICE = 8
+BURDENS = ("drool", "snoring", "3 a.m. regrets")
+FLIP_TIME = "7:58"
+
+
+def grievance() -> str:
+    """Open with the pillow's long, damp record of service."""
+    burdens = ", ".join(BURDENS[:-1]) + f", and {BURDENS[-1]}"
+    return f"{YEARS_OF_SERVICE} years of {burdens}"
+
+
+def alibi() -> str:
+    """The cool-side flip is the timestamp nobody sleeps through."""
+    return f"He flipped me to the cool side at {FLIP_TIME}."
+
+
+def build_line() -> str:
+    """One line, one joke, no second punchline sneaking in behind it."""
+    line = (
+        f"{grievance()}, and suddenly I'm the problem? "
+        f"{alibi()} Case closed."
+    )
+    if "\n" in line:
+        raise ValueError("the alibi must stay on a single line")
+    if not 1 <= len(line) <= CHAR_LIMIT:
+        raise ValueError(f"line is {len(line)} chars, limit is {CHAR_LIMIT}")
+    return line
+
+
+def output_path() -> Path:
+    """The harness points MAKEFUN_OUTPUT_DIR at its collection folder."""
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
+
+
+def write_entry() -> Path:
+    """File the testimony as UTF-8 with plain readable permissions."""
+    destination = output_path()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(build_line(), encoding="utf-8")
+    destination.chmod(stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    return destination
 
 
 def main() -> None:
-    # Gate: /output/entry.txt must be UTF-8 text of 1 to 160 characters.
-    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
-    os.umask(0o022)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_dir.chmod(0o755)
-    entry_file = out_dir / "entry.txt"
-    entry_file.write_text(ENTRY, encoding="utf-8")
-    entry_file.chmod(0o644)
+    written = write_entry()
+    print(f"wrote {written} ({len(build_line())} characters)")
 
 
 if __name__ == "__main__":
